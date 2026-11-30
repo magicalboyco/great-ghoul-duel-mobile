@@ -32,7 +32,7 @@ The studio websites supplied by the project owner are `http://joy.haus`, `http:/
 ## Music and sound currently shipped
 
 - **Moonlit Mischief** — game-specific synthesized melody and effects implemented in `index.html` using Web Audio: main loop, hurry-up sequence, and end-of-match sound effects. The musical note patterns are declared directly in the game source and rendered into audio buffers by the browser.
-- **No external sound recordings, identified public-domain tracks, or identified Creative Commons-licensed music files are included in Alpha 14.** Therefore no particular external composer, song, recording, or license is falsely listed as an incorporated asset.
+- **No external sound recordings, identified public-domain tracks, or identified Creative Commons-licensed music files are included in the current Alpha 35 build.** Therefore no particular external composer, song, recording, or license is falsely listed as an incorporated asset.
 - Respect and gratitude are extended to public-domain musicians, archivists, and Creative Commons artists generally, while keeping a verifiable attribution record for any files later introduced.
 
 ## AI and creative assistance

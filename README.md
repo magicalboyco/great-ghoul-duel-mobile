@@ -27,11 +27,19 @@ python3 -m http.server 8000
 ## Tests
 
 ```bash
-cd multiplayer
-node --test tests/*.test.mjs
+# Local Worker behavior and multiplayer protocols
+cd multiplayer && node --test tests/*.test.mjs && cd ..
+
+# Cross-browser menu, full-match, results, and screenshot regression tests
+npm install --no-save --package-lock=false @playwright/test@1.55.0 pixelmatch@7.1.0 pngjs@7.0.0
+npx playwright install chromium webkit
+npx playwright test
+
+# Optional one-worker performance diagnostics (not a physical-device FPS test)
+npx playwright test --config=qa/perf/playwright.config.mjs
 ```
 
-The suite checks the multiplayer Worker (rooms, rematch voting, leaderboard) and pins key behaviors of the game page. CI runs it on every pull request.
+GitHub Actions run browser tests on desktop Chrome, emulated iPhone/iPad WebKit and emulated Android Chrome. A separate live Worker workflow creates a temporary room to check the actual two-player handshake and gameplay relay. A fourth workflow profiles game rendering in isolated headless browsers when the performance tests change or it is manually started. See `qa/RELEASE-EVIDENCE.md` for verified runs and important limitations.
 
 ## How it's put together
 
