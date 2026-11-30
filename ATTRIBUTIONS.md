@@ -1,6 +1,6 @@
-# Ghost Duel — Attribution and Gratitude Register
+# Spooktacular Showdown — Attribution and Gratitude Register
 
-Updated for Alpha 14 (2026-11-02).
+Updated for Alpha 35 (2026-11-30); source inventory reviewed, owner provenance approval pending.
 
 This document distinguishes **inspiration and thanks**, **materials currently included in the playable build**, and **third-party source code or media actually incorporated**. Appreciation is not a substitute for license compliance.
 
@@ -22,6 +22,12 @@ The studio websites supplied by the project owner are `http://joy.haus`, `http:/
 - Browser APIs used include Canvas 2D, Web Audio, pointer events, and standard JavaScript. Browser APIs are not themselves third-party code redistributed by the game.
 - No code from community multiplayer projects is bundled. The multiplayer Worker in `multiplayer/` is this project's own implementation.
 - An earlier [Lovable prototype](https://lovable.dev/projects/1a3002c4-6a10-4152-a534-f9e98a2cdf23) helped inform project exploration. It is cited as project history, not as proof of copied code in the current file.
+
+## Third-party web fonts
+
+- Caprasimo — Caprasimo Project Authors; SIL Open Font License 1.1. [License](https://github.com/google/fonts/blob/main/ofl/caprasimo/OFL.txt).
+- Fredoka — Fredoka Project Authors; SIL Open Font License 1.1. [License](https://github.com/google/fonts/blob/main/ofl/fredoka/OFL.txt).
+- Both are loaded via Google Fonts; no font binaries are stored in the game's assets directory. Preserve the applicable copyright and license notices if self-hosting or redistributing font files.
 
 ## Music and sound currently shipped
 
