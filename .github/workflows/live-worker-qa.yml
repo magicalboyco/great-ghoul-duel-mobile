@@ -15,5 +15,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check live Worker health, room modes and CORS
-        run: node --test qa/worker-health.test.mjs
+      - name: Check live Worker health, CORS, and two-player room protocol
+        run: node --test qa/worker-health.test.mjs qa/live-room-session.test.mjs
