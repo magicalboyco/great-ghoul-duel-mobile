@@ -21,7 +21,6 @@ test.beforeEach(async ({page})=>{
   await page.route('https://fonts.gstatic.com/**',r=>r.abort());
   await page.goto('/');
   await expect(page.locator('#booCrewGrid .crewCard')).toHaveCount(8);
-  await page.evaluate(()=>{window.__qaPageErrors=()=>errors});
   // Cross-test errors are independently checked through the Playwright fixture.
   page.__qaErrors=errors;
 });
