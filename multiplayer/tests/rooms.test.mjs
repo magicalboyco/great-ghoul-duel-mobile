@@ -135,6 +135,36 @@ test('room creation requires a real reservation, host secret and join authorizat
   }));
   assert.ok(guest.sent.some(message=>message.type==='controlAck'&&message.seq===1),
     'Guest receives confirmation that the host processed joystick input');
+  // Input integrity: guests cannot replay old commands or flood the host.
+  const acceptedInputs=()=>host.sent.filter(message=>message.type==='input').length;
+  const firstCount=acceptedInputs();
+  await instance.room.webSocketMessage(guest,JSON.stringify({
+    type:'input',seq:1,x:1,y:1
+  }));
+  await instance.room.webSocketMessage(guest,JSON.stringify({
+    type:'input',seq:0,x:1,y:1
+  }));
+  assert.equal(acceptedInputs(),firstCount,'Replayed and out-of-order joystick inputs are dropped');
+  const last=guest.deserializeAttachment();
+  assert.equal(last.lastInputSeq,1,'Accepted sequence survives Durable Object hibernation');
+  guest.serializeAttachment({...last,lastInputAt:Date.now()+30000});
+  await instance.room.webSocketMessage(guest,JSON.stringify({
+    type:'input',seq:2,x:.2,y:.5
+  }));
+  assert.equal(acceptedInputs(),firstCount,'Excess-rate guest movement is not forwarded');
+  guest.serializeAttachment({...guest.deserializeAttachment(),lastInputAt:0});
+  await instance.room.webSocketMessage(guest,JSON.stringify({
+    type:'input',seq:2,x:.2,y:.5
+  }));
+  assert.equal(acceptedInputs(),firstCount+1,'Next in-order message is accepted after interval');
+  assert.equal(guest.deserializeAttachment().lastInputSeq,2);
+  instance.room.rebuild(); // simulate hibernation rehydration
+  await instance.room.webSocketMessage(guest,JSON.stringify({
+    type:'input',seq:1,x:1,y:0
+  }));
+  assert.equal(acceptedInputs(),firstCount+1,
+    'Old input cannot be replayed after Durable Object hibernation');
+
   await instance.room.webSocketMessage(guest,JSON.stringify({
     type:'profile',styleId:7,color:'#A7D3EA'
   }));
