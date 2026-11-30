@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import pixelmatch from 'pixelmatch';
+import { PNG } from 'pngjs';
 const errors=new WeakMap();
 test.beforeEach(async ({page})=>{
   const list=[]; errors.set(page,list);
@@ -65,4 +67,32 @@ test('responsive menu geometry and screenshot evidence',async({page},testInfo)=>
   await testInfo.attach('menu-actions',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'});
   await page.locator('#booCrewGrid').scrollIntoViewIfNeeded();
   await testInfo.attach('menu-characters',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'});
+});
+
+test('compare menu screenshots against approved Alpha 35 reference',async({page},testInfo)=>{
+  const reference=await page.context().newPage();
+  try {
+    await reference.route('https://fonts.googleapis.com/**',r=>r.abort());
+    await reference.route('https://fonts.gstatic.com/**',r=>r.abort());
+    await reference.goto('http://127.0.0.1:8001/');
+    await expect(reference.locator('#booCrewGrid .crewCard')).toHaveCount(8);
+    for(const p of [page,reference]){
+      await p.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} #game{visibility:hidden}'});
+      await p.evaluate(()=>document.fonts.ready);
+      await p.locator('#menuPanel').evaluate(el=>el.scrollTop=0);
+    }
+    for(const [name,selector] of [['characters','#booCrewGrid'],['actions','#startBtn']]){
+      for(const p of [page,reference])await p.locator(selector).scrollIntoViewIfNeeded();
+      const before=await reference.screenshot({animations:'disabled',caret:'hide'});
+      const after=await page.screenshot({animations:'disabled',caret:'hide'});
+      await testInfo.attach(name+'-reference',{body:before,contentType:'image/png'});
+      await testInfo.attach(name+'-current',{body:after,contentType:'image/png'});
+      const a=PNG.sync.read(before),b=PNG.sync.read(after);
+      expect([b.width,b.height]).toEqual([a.width,a.height]);
+      const diff=new PNG({width:a.width,height:a.height});
+      const pixels=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});
+      await testInfo.attach(name+'-diff',{body:PNG.sync.write(diff),contentType:'image/png'});
+      expect(pixels/(a.width*a.height),name+' changed pixel fraction').toBeLessThan(.01);
+    }
+  } finally {await reference.close();}
 });
