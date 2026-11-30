@@ -15,7 +15,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --package-lock=false @playwright/test@1.55.0
+      - name: Check out approved visual reference
+        uses: actions/checkout@v4
+        with:
+          ref: ec6fffe73ef3c056727e0179450d1dc30c153508
+          path: .qa-reference
+      - run: npm install --no-save --package-lock=false @playwright/test@1.55.0 pixelmatch@7.1.0 pngjs@7.0.0
+      - name: Serve immutable reference
+        run: |
+          python3 -m http.server 8001 --bind 127.0.0.1 --directory .qa-reference > /tmp/qa-reference.log 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8001/ > /dev/null && exit 0; sleep 1; done
+          exit 1
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
