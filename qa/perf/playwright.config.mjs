@@ -6,6 +6,7 @@ export default defineConfig({
   outputDir:'perf-results',
   use:{baseURL:'http://127.0.0.1:8000',reducedMotion:'reduce',trace:'retain-on-failure'},
   webServer:{
+    cwd:process.cwd(), // Serve the repository root, not qa/perf/
     command:'python3 -m http.server 8000 --bind 127.0.0.1',
     url:'http://127.0.0.1:8000',
     reuseExistingServer:!process.env.CI
