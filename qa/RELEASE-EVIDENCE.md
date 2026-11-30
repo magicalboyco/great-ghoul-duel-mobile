@@ -1,19 +1,38 @@
-# Alpha 35 release evidence — 2026-11-30
+# Spooktacular Showdown — Alpha 35 Release Evidence
 
-## Verified
-- Production commit ec6fffe73ef3c056727e0179450d1dc30c153508: Pages and multiplayer workflow passed.
-- Browser QA run 46363474620: 16/16 passed across desktop Chromium, iPhone WebKit, iPad WebKit, Android Chromium. These are emulated device profiles, not physical devices. Startup, nickname, colors, mode selection, solo HUD, failed join and icon geometry passed. Owner's physical-device playtest is recorded separately in Monday.
-- Screenshot comparison against immutable Alpha 35 reference is added in PR #31; final CI result must be verified before acceptance.
+Updated November 30, 2026. The numbers and URLs below refer to specific GitHub Actions runs. A successful automated test is not proof of physical hardware FPS or audible sound.
 
-## Attribution audit
-- Main LICENSE is MIT, copyright 2026 Magical Boy. It does not establish rights to third-party assets.
-- Main HTML loads Caprasimo and Fredoka from Google Fonts. Both are SIL OFL 1.1: https://github.com/google/fonts/blob/main/ofl/caprasimo/OFL.txt and https://github.com/google/fonts/blob/main/ofl/fredoka/OFL.txt. Record these fonts in the attribution register; include notices if redistributing font files. No font binaries found in assets directory.
-- Assets directory contains six SVG/PNG icon and scenery files. Repository history identifies project-created artwork; source ownership and AI generation provenance are not independently certified.
-- Sound is synthesized in game code, including fallback audio; no external audio files identified in assets directory. Melody originality and underlying creative provenance cannot be guaranteed by a source inventory.
-- Retain accurate inspiration acknowledgments and non-affiliation wording. Do not merge blanket attribution removal PR #23 as a substitute for rights verification.
-- Owner approval remains required for final provenance and credits; audit is not legal clearance.
+## Production and owner approval
 
-## Remaining verification
-- Full match completion/results regression, sound output and performance evidence; browser startup coverage alone does not prove these.
-- Live worker health and multiplayer compatibility, separate from mocked failed-join tests.
-- Final release acceptance; no need to repeat owner playtests unless a regression is identified.
+- Game is deployed at https://magicalboyco.github.io/great-ghoul-duel-mobile/
+- PR #31 (`b5aacf26`) merged automated cross-browser startup, menu, screenshot comparison and attribution inventory. Main-branch browser QA, Pages and publishing workflows passed.
+- PR #32 (`9981ccf4`) merged full-round Classic/Four-Way result and replay tests, audio-control flow, canvas-liveness checks, and a real live-room multiplayer protocol test.
+- Main branch CI for `9981ccf4`: [Browser release QA](https://github.com/magicalboyco/great-ghoul-duel-mobile/actions/runs/46500414662), [Live Worker contract](https://github.com/magicalboyco/great-ghoul-duel-mobile/actions/runs/46500414649), [Pages](https://github.com/magicalboyco/great-ghoul-duel-mobile/actions/runs/46500412192), [publish](https://github.com/magicalboyco/great-ghoul-duel-mobile/actions/runs/46500414533) — all completed successfully.
+- User stated **“Play test was successful”** on November 30, 2026. This confirms owner acceptance of the experienced game, but does not specify device, numerical FPS or precise audio conditions.
+
+## Functionally exercised
+
+- 32/32 browser regression tests passed pre-merge, including four browser profiles (desktop Chromium, iPhone WebKit, iPad WebKit, Android Chromium), game startup, character and nickname selection, high contrast, gameplay HUD, Classic and Four-Way match endings, superlatives, results, replay, audio-control response, and pixel-diff screenshot comparisons. [Evidence](https://github.com/magicalboyco/great-ghoul-duel-mobile/actions/runs/46499661343).
+- 2/2 live Cloudflare Worker checks passed: GET /health and one temporary real two-player room over WebSockets, reservation, host/guest seat allocation, ready/start handshake, movement relay, control acknowledgement, finish and room status. [Evidence](https://github.com/magicalboyco/great-ghoul-duel-mobile/actions/runs/46499661073).
+- These tests do **not** confirm that speakers produced sound or that the game has server-authoritative, anti-cheat game physics. Reconnection support remains deferred.
+
+## Accessibility and performance
+
+- Screenshot comparisons keep an immutable Alpha 35 release reference. Any intentional visual changes must update their approved baseline deliberately.
+- Headless Linux WebKit in shared CI showed irregular requestAnimationFrame cadence. [Initial isolated instrumentation](https://github.com/magicalboyco/great-ghoul-duel-mobile/actions/runs/46502121666) found that disabling canvas drawing temporarily improved that environment's frame callback rate. This is not a physical iPhone FPS measurement.
+- A more granular (free-flame/environment) diagnostic is being developed in PR #33. See `qa/perf/README.md`. Do not remove approved artwork based on CI samples.
+
+## Source and licensing inventory
+
+- The project is MIT-licensed for code. This does not grant third-party artwork or song rights.
+- The game loads Caprasimo and Fredoka through Google Fonts; both carry the SIL Open Font License 1.1. Their source licenses are linked in `ATTRIBUTIONS.md`.
+- JavaScript synthesizes musical notes and sound effects in-browser. No external recorded audio is identified in the assets inventory; this does not independently certify underlying melody originality or any AI-generated art's full provenance.
+- Credits and inspiration include Google’s 2018 Halloween Doodle and a general pastel-fantasy aesthetic; the build is independent and not represented as affiliated with those owners.
+- Final attribution/provenance acceptance remains an owner review item. The provenance audit is **not legal clearance**.
+
+## Open items tracked in monday.com
+
+- AI: investigate WebKit frame timing on isolated CI; optimize only if evidence and review support a non-disruptive change.
+- Shared: final release gate can close when remaining technical evidence is properly classified; do not demand repeated human playtesting without a regression.
+- Owner: provenance approval; separately, iMessage link preview was reported successful, while other sharing platforms have not been independently verified.
+- Deferred features: reconnect/anti-cheat and decorative color-swatch changes.
