@@ -32,6 +32,8 @@ const validCode = (code) => /^[A-Z2-9]{6}$/.test(code);
 const CODE_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ROOM_LIFETIME_MS=60*60*1000;
 const REMATCH_VOTE_MS=10000;
+// Clients send movement about every 50ms; allow brief bursts up to 40Hz.
+const MIN_GUEST_INPUT_INTERVAL_MS=25;
 const roomHeaders={
   ...leaderboardCors,
   'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
@@ -399,6 +401,14 @@ export class GhostRoom {
     if(msg.type==='input'&&meta.seat!==0&&this.players.get(meta.seat)===ws){
       const x=Number(msg.x),y=Number(msg.y),seq=msg.seq;
       if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isSafeInteger(seq)||seq<0||seq>1e9)return;
+      // Drop replays, out-of-order commands and floods from invited guests.
+      // The accepted sequence/time live in the socket attachment so Durable
+      // Object hibernation does not reset this protection mid-match.
+      const lastSeq=Number.isSafeInteger(meta.lastInputSeq)?meta.lastInputSeq:-1;
+      const now=Date.now();
+      if(seq<=lastSeq||Number.isFinite(meta.lastInputAt)&&
+        now-meta.lastInputAt<MIN_GUEST_INPUT_INTERVAL_MS)return;
+      ws.serializeAttachment({...meta,lastInputSeq:seq,lastInputAt:now});
       // Connected human controls go to the authoritative host. The host
       // will NEVER substitute bot AI for a seat that is still connected.
       if(this.host)this.send(this.host,{
