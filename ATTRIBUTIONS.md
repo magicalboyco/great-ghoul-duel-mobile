@@ -6,15 +6,15 @@ This document distinguishes **inspiration and thanks**, **materials currently in
 
 ## Game studio
 
-**Joy Haus** is the game studio behind the independent Ghost Duel project.
+**Joy Haus** is the game studio behind **Spooktacular Showdown — The Boo Crew**. During development, the project also used the working name **Ghost Duel**; this is retained here solely to make historical documentation understandable.
 
 The studio websites supplied by the project owner are `http://joy.haus`, `http://www.joy-haus.us`, and `http://www.joy-haus.com`. These are recorded as provided; site availability and the preferred official address remain unverified, so none has been selected as the main in-game link yet.
 
-## Original gameplay inspiration — not bundled assets
+## Historical creative influences — not bundled assets
 
-- **Google's 2018 Halloween Doodle** — thank you to its creators for the inspiration behind the idea of collecting and stealing spirit flames. The game is independent and **not affiliated with or endorsed by Google**.
+- **Google's 2018 Halloween Doodle, *The Great Ghoul Duel*** — documented as a historical gameplay inspiration, particularly its team spirit-flame collection, return-to-base mechanic and stealing. [Original game and credits](https://doodles.google/doodle/halloween-2018/). **This is a historical acknowledgement, not an in-game brand tie-in, sponsorship, endorsement, or source-asset license.**
 - No third-party artwork, music recordings, characters or code from that inspiration are included in the distributable game. Do not add any without independent rights verification.
-- **My Little Pony** — named as a broad example of cheerful pastel fantasy aesthetics that influenced the color palette; no franchise artwork, characters, music, or logo is intentionally included. No affiliation with Hasbro.
+- **My Little Pony** — mentioned here only as a broad example of the colorful fantasy aesthetic considered during early art direction. No franchise characters, artwork, music or logos are intentionally included. There is no affiliation with Hasbro.
 
 ## Code and graphics currently shipped
 
@@ -32,7 +32,7 @@ The studio websites supplied by the project owner are `http://joy.haus`, `http:/
 ## Music and sound currently shipped
 
 - **Moonlit Mischief** — game-specific synthesized melody and effects implemented in `index.html` using Web Audio: main loop, hurry-up sequence, and end-of-match sound effects. The musical note patterns are declared directly in the game source and rendered into audio buffers by the browser.
-- **No external sound recordings, identified public-domain tracks, or identified Creative Commons-licensed music files are included in the current Alpha 35 build.** Therefore no particular external composer, song, recording, or license is falsely listed as an incorporated asset.
+- **No external sound recordings, identified public-domain tracks, or identified Creative Commons-licensed music files are included in the current browser build.** Therefore no particular external composer, song, recording, or license is falsely listed as an incorporated asset.
 - Respect and gratitude are extended to public-domain musicians, archivists, and Creative Commons artists generally, while keeping a verifiable attribution record for any files later introduced.
 
 ## AI and creative assistance
@@ -56,5 +56,7 @@ For each externally sourced asset actually added, record:
 | Verification | Whether the asset is authorized for distribution in this build |
 
 Creative Commons licenses differ: some require attribution, a link to the license, and changes notices; NC and ND restrictions can affect compatibility with intended use. CC0 and public-domain claims should still be verified for the specific work and recording. Record all third-party dependencies and licenses before publication.
+
+The playable game's credits are deliberately brand-neutral; this register is where specific historical influences and licenses are documented transparently. Replacing on-screen acknowledgements does not confer permission to reuse any third-party material.
 
 We are grateful for the work, ideas, and communities behind games and music — and for everyone who plays this one.
