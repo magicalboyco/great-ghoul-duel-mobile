@@ -4,7 +4,7 @@
 
 **Play it:** <https://jonathanjoyner.com/ghost/> (also <https://magicalboyco.github.io/great-ghoul-duel-mobile/>)
 
-> **Current state: Alpha 35, playable in any modern browser.** Runs on iPhone, Android and desktop. Install it from the browser to get an app-like, full-screen window (iPhone: Share → Add to Home Screen; Android: Install app).
+**Current release:** Playable in modern browsers on iPhone, Android and desktop. Install it from the browser to get an app-like, full-screen window (iPhone: Share → Add to Home Screen; Android: Install app).
 
 ## What's in the game
 
@@ -49,7 +49,7 @@ GitHub Actions run browser tests on desktop Chrome, emulated iPhone/iPad WebKit 
 | `multiplayer/` | Cloudflare Worker + Durable Object that hosts private rooms and the shared Top 13 |
 | `assets/` | Backdrop art, icons (SVG and PNG for home-screen install) |
 | `manifest.webmanifest` | Web app install metadata |
-| `preview/fourway/` | Old preview address; forwards to the game and keeps invite codes |
+| `preview/fourway/`, `preview/start-menu/` | Retired preview addresses; forward to the current game while preserving invite codes |
 | `.github/workflows/` | Pages publishing and test automation |
 
 Pushes to `main` are published automatically with GitHub Pages. The multiplayer Worker deploys through Cloudflare Workers Builds.
@@ -70,6 +70,6 @@ Pushes to `main` are published automatically with GitHub Pages. The multiplayer 
 
 ## Credits and licensing
 
-Thank you to the creators of Google's 2018 Halloween Doodle, whose ghost game inspired the idea of collecting and stealing spirit flames. Spooktacular Showdown is an independent game and is not affiliated with, sponsored or endorsed by Google.
+Spooktacular Showdown is an independent Joy Haus game. Its player-facing credits thank the creators, artists, musicians, toolmakers and players who helped bring it to life.
 
-Its graphics are drawn at runtime and its music and effects are synthesized in the browser; no third-party art, music recordings or code from that inspiration are included. Record the provenance of any asset you add in `ATTRIBUTIONS.md`, and don't reuse anyone's original art, sound, characters or branding without verified permission.
+The [attribution and provenance register](ATTRIBUTIONS.md) documents specific historical inspirations, fonts, creative tools, and the sources actually incorporated in the build. Keep that record accurate. The game's art is rendered with Canvas/SVG and its music and effects are synthesized in the browser; verify the rights and provenance of any third-party materials before adding them.
